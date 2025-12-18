@@ -1,0 +1,32 @@
+{
+  "name": "DailyGitHubPipelineTrigger",
+  "properties": {
+    "annotations": [],
+    "runtimeState": "Started",
+    "pipelines": [
+      {
+        "pipelineReference": {
+          "referenceName": "GitHubDataPipeline",
+          "type": "PipelineReference"
+        },
+        "parameters": {
+          "StoragePath": "/mnt/github-data",
+          "GitHubToken": ""
+        }
+      }
+    ],
+    "type": "ScheduleTrigger",
+    "typeProperties": {
+      "recurrence": {
+        "frequency": "Day",
+        "interval": 1,
+        "startTime": "2024-01-01T02:00:00Z",
+        "timeZone": "UTC",
+        "schedule": {
+          "minutes": [0],
+          "hours": [2]
+        }
+      }
+    }
+  }
+}

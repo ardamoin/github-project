@@ -1,0 +1,63 @@
+# GitHub Repository Tracker Configuration
+
+# Project Settings
+project:
+  name: github-repository-tracker
+  version: 1.0.0
+  description: Automated pipeline to track GitHub repository metrics
+
+# Storage Configuration
+storage:
+  base_path: /mnt/github-data
+  bronze_path: /mnt/github-data/bronze/repositories
+  silver_path: /mnt/github-data/silver/repositories
+  gold_path: /mnt/github-data/gold
+
+# GitHub API Configuration
+github:
+  # Get your token from: https://github.com/settings/tokens
+  # Needed for higher rate limits (5000 req/hour vs 60 req/hour)
+  token: ""  # Leave empty to use unauthenticated requests
+  
+  # Repositories to track (format: owner/repo)
+  tracked_repos:
+    - apache/spark
+    - tensorflow/tensorflow
+    - kubernetes/kubernetes
+    - microsoft/vscode
+    - pytorch/pytorch
+    - facebook/react
+    - angular/angular
+    - vuejs/vue
+    - rust-lang/rust
+    - golang/go
+  
+  # API settings
+  api_timeout: 10  # seconds
+  max_contributors_per_repo: 30
+
+# Pipeline Schedule
+schedule:
+  frequency: daily
+  time: "02:00"  # UTC
+  timezone: UTC
+
+# Databricks Configuration
+databricks:
+  cluster_config:
+    node_type: Standard_DS3_v2
+    num_workers: 2
+    spark_version: "13.3.x-scala2.12"
+    autotermination_minutes: 30
+
+# Data Retention
+retention:
+  bronze_days: 90  # Keep raw data for 90 days
+  silver_days: 180  # Keep cleaned data for 6 months
+  gold_days: 365  # Keep analytics for 1 year
+
+# Monitoring & Alerts
+monitoring:
+  enable_email_notifications: true
+  alert_on_failure: true
+  success_notification: false  # Set to true if you want success emails too
